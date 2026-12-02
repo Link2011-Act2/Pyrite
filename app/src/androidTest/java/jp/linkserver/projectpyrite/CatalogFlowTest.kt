@@ -1,10 +1,11 @@
 package jp.linkserver.projectpyrite
 
+import android.view.KeyEvent
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
-import androidx.test.espresso.Espresso.pressBack
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.test.platform.app.InstrumentationRegistry
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -14,6 +15,10 @@ class CatalogFlowTest {
     @get:Rule val compose = createAndroidComposeRule<MainActivity>()
 
     private fun text(id: Int) = compose.activity.getString(id)
+
+    private fun pressBack() {
+        InstrumentationRegistry.getInstrumentation().sendKeyDownUpSync(KeyEvent.KEYCODE_BACK)
+    }
 
     @Test fun interactiveCardsRestoreSliderAndCommitCount() {
         compose.onNodeWithContentDescription(text(R.string.components)).performClick()
@@ -44,6 +49,10 @@ class CatalogFlowTest {
             .assertIsOff()
         compose.onNodeWithText(text(R.string.about)).performScrollTo().performClick()
         compose.onNodeWithText("0.1.0-SNAPSHOT").assertIsDisplayed()
+        compose.onNodeWithText("v0.1").performScrollTo().performClick()
+        compose.onNodeWithTag("version_details_version").assertTextEquals("0.1.0-SNAPSHOT")
+        pressBack()
+        compose.onNodeWithTag("version_details_dialog").assertDoesNotExist()
         compose.activityRule.scenario.recreate()
         compose.onNodeWithText("0.1.0-SNAPSHOT").assertIsDisplayed()
         pressBack()

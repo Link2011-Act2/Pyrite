@@ -32,11 +32,11 @@ Material 3の基本部品は直接利用してください。Pyriteは、設定�
 | Gradle | 9.6.0 |
 | ビルド用JDK | 21 |
 | Android向けJavaバイトコード | 11 |
-| Material 3 | **1.5.0-beta01** |
-| Compose UI / Foundation / Animation | **1.12.0** |
+| Material 3 | **1.5.0** |
+| Compose UI / Foundation / Animation / Runtime | **1.12.0** |
 | Compose Compiler plugin | 2.2.10（AGP組み込みKotlinと同系列） |
 
-Material 3 beta01の公式AAR・ソース・POMを確認しています。Composeのバージョンは同POMに揃えて明示しています。Material 3はベータ版です。利用側でも解決後の依存版を確認してください。古いComposeへ強制的にダウングレードする構成はサポート対象外です。
+Material 3 1.5.0の公式AARはcompileSdk 37とAGP 9.1.0以上を要求します。Material 3が要求するComposeは1.12.0、Kotlin標準ライブラリは2.2.20です。利用側でも解決後の依存版を確認してください。
 
 JDK 21とAndroid SDK Platform 37を用意してください。`JAVA_HOME`はJDKを指す必要があります。SDKパスは通常の`local.properties`または`ANDROID_HOME`で指定します。
 
@@ -268,6 +268,8 @@ AboutScreen(
 
 `jp.linkserver.pyrite.about.*`をimportします。`AboutOverviewMosaic`だけを既存画面へ配置することもできます。アプリ名・バージョン取得、更新チェック、URL起動、エラー処理をPyriteは行いません。
 
+Build / Versionの操作で詳細を開くには、`onVersionClick`で表示状態を更新し、ホストのバージョン情報を`VersionDetailsDialog`へ渡します。Trickuildを使わない例も[公開API](docs/public-api.md#バージョン詳細)に掲載しています。
+
 階層型設定にはSettingsMasterSwitchとSettingsSplitSwitchItemを利用できます。背景色はON/OFFで固定し、下位のenabledはホストが渡します。[API例と参考画像との差分](docs/hierarchical-settings.md)を参照してください。
 
 ## テーマとアクセシビリティ
@@ -295,7 +297,7 @@ TalkBackによる読み上げ全体と多様な端末・フォントでの確認
 | `settings` | `SettingsScreen`, `SettingsGroup`, `SettingsGroupScope.item`, `SettingsActionItem`, `SettingsSwitchItem`, `SettingsRadioItem`, `SettingsInfoItem`, `SettingsStatusItem`, `SettingsNavigationItem`, `SettingsRadioGroupItem`, `SettingsMasterSwitch`, `SettingsSplitSwitchItem`, `SettingsContentCard`, `SettingsSlider`, `SettingsSliderItem`, `SettingsButtonItem` |
 | `card` | `SettingsInfoCard`, `SettingsActionCard` |
 | `dialog` | `SettingsChoice<T>`, `SettingsChoiceDialog<T>` |
-| `about` | `AboutInfo`, `AboutDetail`, `AboutLink`, `AboutScreen`, `AboutOverviewMosaic`, `AboutOverviewContent`, `AboutAttribution`, `AboutAction`, `AboutActionGroup`, `AboutUpdateCard` |
+| `about` | `AboutInfo`, `AboutDetail`, `AboutLink`, `AboutScreen`, `AboutOverviewMosaic`, `AboutOverviewContent`, `AboutAttribution`, `AboutAction`, `AboutActionGroup`, `AboutUpdateCard`, `VersionDetailsDialog` |
 
 通常のButton、Card、Switch、LoadingIndicator等は公式APIを直接利用します。設定用のSlider・Buttonカードは[カードの仕様](docs/details-cards-and-motion.md)、フォント指定は[PyriteFonts](docs/fonts.md)、APIの使い分けは[公開APIガイド](docs/public-api.md)を参照してください。
 

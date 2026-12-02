@@ -18,6 +18,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             var checked by rememberSaveable { mutableStateOf(false) }
             var detail by rememberSaveable { mutableStateOf(true) }
+            var showVersionDetails by rememberSaveable { mutableStateOf(false) }
             var screen by rememberSaveable { mutableIntStateOf(0) }
             var value by rememberSaveable { mutableFloatStateOf(.5f) }
             PyriteTheme(fonts = PyriteFonts(title = FontFamily.Serif, accent = FontFamily.Monospace)) {
@@ -33,7 +34,8 @@ class MainActivity : ComponentActivity() {
                             version = AboutDetail("Version", "0.1"),
                             attribution = AboutAttribution("Forked from", "Example", "https://example.org")
                         ),
-                        links = emptyList(), onLinkClick = {}
+                        links = emptyList(), onLinkClick = {},
+                        onVersionClick = { showVersionDetails = true },
                     ) {
                         SettingsGroup(title = "External Maven consumer") {
                             item("feature") {
@@ -56,6 +58,15 @@ class MainActivity : ComponentActivity() {
                             }
                         }
                     }
+                }
+                if (showVersionDetails) {
+                    VersionDetailsDialog(
+                        versionName = "0.1.0-SNAPSHOT",
+                        codename = "Pyrite",
+                        versionCode = 1,
+                        buildNumber = "Independent consumer",
+                        onDismissRequest = { showVersionDetails = false },
+                    )
                 }
             }
         }

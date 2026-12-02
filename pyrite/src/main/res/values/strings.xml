@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pyrite_version_details_title">Version details</string>
+    <string name="pyrite_version_details_version">Version</string>
+    <string name="pyrite_version_details_codename">Codename</string>
+    <string name="pyrite_version_details_internal_code">Internal version code</string>
+    <string name="pyrite_version_details_build_number">Build number</string>
+    <string name="pyrite_personality_innocent">Innocent</string>
+    <string name="pyrite_personality_mad">Mad</string>
+    <string name="pyrite_personality_composed">Composed</string>
+    <string name="pyrite_personality_vivacious">Vivacious</string>
+    <string name="pyrite_personality_depressed">Depressed</string>
+</resources>

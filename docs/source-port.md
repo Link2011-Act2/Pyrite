@@ -35,7 +35,7 @@ M3Eライトには作者が選択したB配色を適用しています。背景�
 
 ## 公式APIの採否
 
-[公式リリース](https://developer.android.com/jetpack/androidx/releases/compose-material3#1.5.0-beta01)と実際に解決するbeta01のコンパイルで確認します。MaterialExpressiveTheme / MotionScheme.expressive / Switch / RadioButton / AlertDialog / LoadingIndicatorを利用します。Check/CloseとRTL矢印はGoogleのmaterial-icons-core 1.7.8です。既存のMaterial 3・Compose版は変えていません。
+元UIの移植時はMaterial 3 1.5.0-beta01でコンパイルを確認しました。現在の依存バージョンは[設計方針](design.md)に記載しています。MaterialExpressiveTheme / MotionScheme.expressive / Switch / RadioButton / AlertDialog / LoadingIndicatorを利用します。Check/CloseとRTL矢印はGoogleのmaterial-icons-core 1.7.8です。
 
 SegmentedListItemは存在しますが、余白・角丸・押下モーフが元アプリのSurface/Rowと異なります。そのため設定行を同APIへ置換しません。独自Switchや補間エンジンは作りません。連結形状とAboutブリッジだけが元コード由来の独自描画です。
 

@@ -25,6 +25,7 @@ Aboutは左92dpアイコン・右アプリ情報の上段と、Channel／Build�
 | SettingsInfoCard / SettingsActionCard | カードカテゴリ。補足内容・無効・進行中 |
 | SettingsChoice / SettingsChoiceDialog | ダイアログカテゴリ。下書き・確定・取消・無効候補 |
 | AboutScreen / AboutOverviewMosaic | About画面とAboutモザイクカテゴリ |
+| VersionDetailsDialog | About画面のBuild / Versionをタップして表示。OK、戻る、外側タップで閉じる |
 | AboutOverviewContent / AboutAttribution | Aboutモザイク。Forked from表示・非表示、メタ情報未設定、長文、操作可否 |
 | AboutAction / AboutActionGroup | Aboutモザイク下部。連結した説明・全幅アクション |
 | AboutUpdateCard | Aboutモザイク下部。更新前/確認中/確認結果・操作不可 |

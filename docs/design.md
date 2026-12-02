@@ -4,7 +4,7 @@
 
 app → pyrite → Compose / Material 3。Android Libraryは1モジュールです。状態保存、Navigation、ネットワーク、権限、設定キー、アプリ固有SDKは持ちません。公開APIはtheme/settings/card/dialog/about、内部の位置・描画補助はinternal/privateです。
 
-Material 3 1.5.0-beta01、Compose 1.12.0の既存基準を維持します。公式配布AAR/POM/sourcesとコンパイルで確認したAPIを使います。
+Material 3 1.5.0とCompose 1.12.0を使用します。APIのopt-in要件は配布ソースとコンパイルで確認します。
 
 | 用途 | 採否 |
 | --- | --- |
@@ -28,7 +28,7 @@ M3Eライトは作者が比較後に採用したB配色です。選択中の公�
 
 公式参照：
 
-- [Material 3 beta01](https://developer.android.com/jetpack/androidx/releases/compose-material3#1.5.0-beta01)
+- [Material 3 1.5.0](https://developer.android.com/jetpack/androidx/releases/compose-material3#1.5.0)
 - [アクセシビリティの既定動作](https://developer.android.com/develop/ui/compose/accessibility/api-defaults)
 - [Androidライブラリ公開variant](https://developer.android.com/build/publish-library/configure-pub-variants)
 - [Movable Content設計](https://android.googlesource.com/platform/frameworks/support/+/refs/heads/androidx-main/compose/runtime/design/movable-content.md)

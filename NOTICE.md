@@ -7,6 +7,8 @@ The UI patterns and component structure were researched and ported in the follow
 - Glyph Barty, glyphvisualizer, reference HEAD 53e568c:
   SettingsListComponents.kt, SettingsScreen.kt, AboutScreen.kt, ui/theme,
   VisualizerControls.kt (ParameterSlider), VisualizerApp.kt (screen_transition).
+- Glyph Barty, glyphvisualizer, reference HEAD 2051e3b:
+  VersionDetailsDialog.kt and the dialog's English and Japanese strings.
 - NITTC Scheduler, schedulernittc, reference HEAD 26913ba plus existing uncommitted settings UI changes:
   ui/components/AppSettingsComponents.kt, AppComponents.kt, AboutOverviewMosaic.kt.
 - ShutUp, shutup, reference HEAD 34241e9:

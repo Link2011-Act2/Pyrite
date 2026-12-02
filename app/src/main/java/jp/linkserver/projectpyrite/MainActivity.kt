@@ -77,6 +77,7 @@ internal fun PyriteCatalog() {
     var clicks by rememberSaveable { mutableIntStateOf(0) }
     var aboutOrigin by rememberSaveable { mutableStateOf(CatalogPage.Settings) }
     var page by rememberSaveable { mutableStateOf(CatalogPage.Settings) }
+    var showVersionDetails by rememberSaveable { mutableStateOf(false) }
     var showStylePicker by rememberSaveable { mutableStateOf(false) }
     var draftStyle by rememberSaveable { mutableStateOf(style) }
     var showColorPicker by rememberSaveable { mutableStateOf(false) }
@@ -246,7 +247,8 @@ internal fun PyriteCatalog() {
                             onLinkClick = { link ->
                                 runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, link.url.toUri())) }
                                     .onFailure { Toast.makeText(context, R.string.no_browser, Toast.LENGTH_SHORT).show() }
-                            }
+                            },
+                            onVersionClick = { showVersionDetails = true },
                         ) {
                             AboutActionGroup(listOf(AboutAction("artifact", stringResource(R.string.maven_artifact), "jp.linkserver:pyrite:0.1.0-SNAPSHOT", stringResource(R.string.integration))), onAction = { page = CatalogPage.AboutDetails })
                         }
@@ -267,6 +269,16 @@ internal fun PyriteCatalog() {
                             onOpenHierarchy = { hierarchyNavigations++; page = CatalogPage.HierarchyDetails }
                         )
                     }
+                }
+                if (page == CatalogPage.About && showVersionDetails) {
+                    VersionDetailsDialog(
+                        versionName = "0.1.0-SNAPSHOT",
+                        codename = "Pyrite",
+                        versionCode = 1,
+                        buildNumber = "2026.10.18",
+                        onDismissRequest = { showVersionDetails = false },
+                        personalityNumber = 4,
+                    )
                 }
             }
             if (showStylePicker) SettingsChoiceDialog(

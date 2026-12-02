@@ -21,6 +21,7 @@ Pyriteのソース、隣接チェックアウト、ローカルMavenは通常の
 | 詳細画面全体のON/OFF | `SettingsMasterSwitch`。下位のenabledはホストが渡す |
 | Slider・独立Buttonを含む連結カード | `SettingsSliderItem` / `SettingsButtonItem` / `SettingsContentCard` |
 | Aboutモザイク / 帰属 / 更新結果 | `AboutOverviewMosaic` / `AboutAttribution` / `AboutUpdateCard` |
+| Aboutのバージョン詳細ダイアログ | `VersionDetailsDialog` |
 | 共通ヘッダー / 画面遷移 | `PyriteScreenScaffold` / `PyriteScreenTransition` |
 
 表示される項目だけを`SettingsGroup.item`に安定した一意のキーで登録します。通常のButton・Cardなどは公式APIを直接利用します。Scaffoldと画面遷移ホストを二重にしないでください。既存画面と名前が衝突する場合はimport aliasを使えます。
@@ -29,6 +30,8 @@ Pyriteのソース、隣接チェックアウト、ローカルMavenは通常の
 import jp.linkserver.pyrite.settings.SettingsScreen as PyriteSettingsScreen
 import jp.linkserver.pyrite.about.AboutScreen as PyriteAboutScreen
 ```
+
+Aboutで既に表示状態を管理している場合は、Build / Versionのコールバックと状態を維持し、表示部分を`VersionDetailsDialog`に置き換えます。詳細には修飾子を含む正式なバージョン名と、ホストが取得したコードネーム・内部バージョン番号・ビルド番号を渡します。[Trickuildなしの例](public-api.md#バージョン詳細)も利用できます。
 
 ## ホストで維持する契約
 

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pyrite_version_details_title">バージョン詳細</string>
+    <string name="pyrite_version_details_version">バージョン</string>
+    <string name="pyrite_version_details_codename">コードネーム</string>
+    <string name="pyrite_version_details_internal_code">内部バージョン番号</string>
+    <string name="pyrite_version_details_build_number">ビルド番号</string>
+    <string name="pyrite_personality_innocent">純粋</string>
+    <string name="pyrite_personality_mad">狂気</string>
+    <string name="pyrite_personality_composed">冷静</string>
+    <string name="pyrite_personality_vivacious">活発</string>
+    <string name="pyrite_personality_depressed">憂鬱</string>
+</resources>

@@ -21,7 +21,7 @@ internal fun ColumnScope.AboutDetailsCatalog() {
         listOf(
             "Artifact" to "jp.linkserver:pyrite:0.1.0-SNAPSHOT",
             "Version" to "0.1.0-SNAPSHOT",
-            "Material 3" to "1.5.0-beta01",
+            "Material 3" to "1.5.0",
             "Compose" to "1.12.0",
             "Compile SDK" to "37",
             "Minimum SDK" to "26",

@@ -2,7 +2,7 @@
 
 フォント指定は[PyriteFonts](fonts.md)を参照してください。既存のPyriteThemeシグネチャは維持し、任意のFontFamilyを受け取るオーバーロードを追加しています。
 
-過去のPyrite APIとの互換性は維持しません。実装・使用例・consumerは以下のAPIを使います。パッケージ別の全一覧は[README](../README.md#公開api)、操作例は[カタログ](catalog.md)を参照してください。
+0.1開発版で整理したAPIと現在の利用方法を以下にまとめます。パッケージ別の全一覧は[README](../README.md#公開api)、操作例は[カタログ](catalog.md)を参照してください。
 
 ## 削除・統合したAPI
 
@@ -56,6 +56,27 @@ AboutScreen(
 各コールバックはnullableで、未指定のカードは操作対象になりません。onVersionClickは上段と右下のBuild/Versionカード、onChannelClickは左下、onAttributionClickは上段の帰属リンクです。アプリ識別情報の取得・版の整形・設定保存・遷移・通信はホストで行います。
 
 PyriteThemeの公式テーマ間を移動する処理は互換adapterではなく、テーマ切替時のcompositionと最新callbackを保つために必要です。Nothingで利用するMaterialThemeも公式の基盤として維持します。独立した通常M3スタイルを復活させるものではありません。
+
+## バージョン詳細
+
+`jp.linkserver.pyrite.about.VersionDetailsDialog`にホストが持つ表示値を渡します。`AboutScreen`または`AboutOverviewMosaic`の`onVersionClick = { showVersionDetails = true }`と組み合わせられます。
+
+```kotlin
+var showVersionDetails by rememberSaveable { mutableStateOf(false) }
+
+// AboutScreen の onVersionClick で showVersionDetails を true にする
+if (showVersionDetails) {
+    VersionDetailsDialog(
+        versionName = "1.2.3-RC1",
+        codename = "Atlas",
+        versionCode = 123,
+        buildNumber = "Atlas-1.2.3-abc123",
+        onDismissRequest = { showVersionDetails = false },
+    )
+}
+```
+
+この例はTrickuildなしで利用できます。Trickuildを使う場合は、生成済みの`PERSONALITY_NUMBER`を`personalityNumber`に渡します。対応は1＝純粋、2＝狂気、3＝冷静、4＝活発、5＝憂鬱です。`null`または範囲外では性格名を省略します。値は選択でき、OK・戻る・ダイアログの外側をタップすると同じコールバックが呼ばれます。
 
 ## 配布・検証
 
