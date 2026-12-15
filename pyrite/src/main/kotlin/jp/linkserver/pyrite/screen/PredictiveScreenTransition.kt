@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
-import androidx.compose.material3.contentColorFor
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.SaveableStateHolder
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
@@ -138,7 +137,8 @@ fun <T : Any> PyriteScreenTransition(
         callback.back = onBack
     }
 
-    ScreenSurface(modifier, background, callback) {
+    // Keep the same Material backdrop behind both screens, including the exposed corners.
+    Surface(modifier.fillMaxSize(), color = background) {
         Box(Modifier.fillMaxSize().onSizeChanged { callback.size = it }) {
             BackPreview(callback)
             CurrentScreen(callback, recording, current, settled && recordingEnabled, background) {
@@ -155,16 +155,6 @@ fun <T : Any> PyriteScreenTransition(
             InputBlocker(callback)
         }
     }
-}
-
-@RequiresApi(34)
-@Composable
-private fun ScreenSurface(
-    modifier: Modifier, background: Color, callback: ScreenBackCallback, content: @Composable () -> Unit
-) {
-    // An opaque current screen already paints its own background into the recording.
-    val color = if (background.alpha == 1f && callback.image == null) Color.Transparent else background
-    Surface(modifier.fillMaxSize(), color = color, contentColor = contentColorFor(background), content = content)
 }
 
 @RequiresApi(34)
@@ -187,10 +177,10 @@ private fun CurrentScreen(
     background: Color,
     content: @Composable () -> Unit
 ) {
-    val preview = callback.image != null
-    val layer = if (preview) Modifier.backLayer(callback, true) else Modifier
-    Box(Modifier.fillMaxSize().then(layer).drawWithContent {
-        if (record && !preview && recording != null && callback.foreground) {
+    // Keep the transform outside the recording. Starting or cancelling Back then only
+    // changes layer properties. Live content can still refresh the untransformed parent.
+    Box(Modifier.fillMaxSize().backLayer(callback, true).drawWithContent {
+        if (record && recording != null && callback.foreground) {
             recording.record {
                 drawRect(background)
                 this@drawWithContent.drawContent()

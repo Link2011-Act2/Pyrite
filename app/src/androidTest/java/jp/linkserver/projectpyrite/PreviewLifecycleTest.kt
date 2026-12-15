@@ -34,6 +34,7 @@ class PreviewLifecycleTest {
     private var page by mutableIntStateOf(0)
     private var blocked by mutableStateOf(false)
     private var dark by mutableStateOf(false)
+    private var middleColor by mutableStateOf(Color.Red)
     private var pops = 0
 
     private fun setup() {
@@ -48,7 +49,7 @@ class PreviewLifecycleTest {
                     recordingEnabled = page < 2,
                     transitionSpec = { EnterTransition.None togetherWith ExitTransition.None }
                 ) {
-                    val color = when (it) { 0 -> Color.Green; 1 -> Color.Red; else -> Color.Blue }
+                    val color = when (it) { 0 -> Color.Green; 1 -> middleColor; else -> Color.Blue }
                     Box(Modifier.fillMaxSize().background(color))
                 }
             }
@@ -145,5 +146,25 @@ class PreviewLifecycleTest {
         assertEquals(0f, pixel.green, 0f)
         assertEquals(0, pops)
         cancel()
+    }
+
+    @Test fun liveChangeDuringPreviewIsRecordedOutsideTheGestureTransform() {
+        setup()
+        start()
+        rule.runOnIdle { middleColor = Color.Magenta }
+        val preview = rule.onRoot().captureToImage().toPixelMap()
+        assertEquals(Color.Magenta, preview[preview.width / 2, preview.height / 2])
+        assertTrue(preview[2, preview.height / 2].green > 0f)
+        rule.runOnIdle {
+            dispatcher.dispatchOnBackCancelled()
+            page = 2
+        }
+        start()
+        // The left strip must contain the latest, unscaled parent under the scrim.
+        // Blue means a miss, red a stale parent and green the grandparent.
+        val parent = edge()
+        assertTrue(parent.red > 0f && parent.blue > 0f && parent.green == 0f)
+        cancel()
+        assertEquals(0, pops)
     }
 }
