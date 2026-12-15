@@ -91,8 +91,12 @@ fun <T : Any> PyriteScreenTransition(
     val dark = isSystemInDarkTheme()
     val colors = MaterialTheme.colorScheme
     val background = colors.surface
-    val snap = remember(current) { callback.skipTo == current }
-    val transition = updateTransition(targetState, label = "screen_transition")
+    // The predictive animation already took us to the parent. Even a None/None
+    // AnimatedContent transition keeps the old child around for another frame.
+    // Start settled so the first visible parent frame can be recorded and left again.
+    val transition = key(callback.transitionIdFor(current)) {
+        updateTransition(targetState, label = "screen_transition")
+    }
     val settled = transition.currentState == targetState && !transition.isRunning
 
     DisposableEffect(dispatcher, owner, callback) {
@@ -143,10 +147,7 @@ fun <T : Any> PyriteScreenTransition(
             BackPreview(callback)
             CurrentScreen(callback, recording, current, settled && recordingEnabled, background) {
                 transition.AnimatedContent(
-                    transitionSpec = {
-                        if (snap) EnterTransition.None togetherWith ExitTransition.None
-                        else transitionSpec?.invoke(this) ?: defaultScreenMotion(direction)
-                    },
+                    transitionSpec = { transitionSpec?.invoke(this) ?: defaultScreenMotion(direction) },
                     contentKey = contentKey
                 ) { screen ->
                     stateHolder.SaveableStateProvider(contentKey(screen)) { content(screen) }

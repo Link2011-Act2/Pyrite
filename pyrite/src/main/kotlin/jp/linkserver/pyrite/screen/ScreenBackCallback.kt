@@ -109,16 +109,20 @@ internal class ScreenBackCallback(private val scope: CoroutineScope, private val
     private var committing = false
     private var stale = false
     private var started = false
-    var skipTo: Any? = null
-        private set
-
+    private var skipTo: Any? = null
+    private var transitionId = 0
     private var root = false
+
+    // Consume the new identity only in bind(), after composition successfully applies
+    // the requested destination. Other navigation keeps its in-flight transition.
+    fun transitionIdFor(current: Any): Int = if (current == skipTo) transitionId + 1 else transitionId
 
     fun bind(current: Any, target: Any?, isRoot: Boolean) {
         if (source != current || destination != target || root != isRoot) {
             invalidate()
             cache.navigate(host, current, target, isRoot, source != current)
             root = isRoot
+            transitionId = transitionIdFor(current)
             skipTo = null
             source = current
             destination = target

@@ -12,6 +12,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toPixelMap
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
@@ -97,6 +98,54 @@ class PredictiveScreenTest {
         compose.runOnIdle {
             assertEquals(2, page)
             assertEquals(0, pops)
+        }
+    }
+
+    @Test fun reopeningOnFirstRootFrameKeepsForwardSlideAndNextPreview() {
+        // A stale image from the previous visit must not satisfy the preview check.
+        fun rootColor() = if (pops % 2 == 0) Color.Green else Color.Blue
+        compose.setContent {
+            PyriteScreenTransition(
+                targetState = page,
+                direction = { _, _ -> PyriteNavigationDirection.Forward },
+                backTarget = if (page == 1) 0 else null,
+                isRoot = page == 0,
+                onBack = { pops++; page = 0 }
+            ) { shown ->
+                Box(
+                    Modifier.fillMaxSize().testTag("page-$shown")
+                        .background(if (shown == 0) rootColor() else Color.Red)
+                )
+            }
+        }
+        compose.waitForIdle()
+        val clock = compose.mainClock
+        clock.autoAdvance = false
+        repeat(4) { index ->
+            compose.runOnIdle { page = 1 }
+            clock.advanceTimeBy(64)
+            val child = compose.onNodeWithTag("page-1")
+            val left = child.fetchSemanticsNode().boundsInRoot.left
+            clock.advanceTimeBy(1_200)
+            assertTrue("Missing forward slide on visit $index", left > 0f)
+            assertEquals(0f, child.fetchSemanticsNode().boundsInRoot.left, 1f)
+
+            start()
+            clock.advanceTimeBy(32)
+            val pixels = compose.onRoot().captureToImage().toPixelMap()
+            val edge = pixels[pixels.width / 20, pixels.height / 2]
+            val channel = if (rootColor() == Color.Green) edge.green else edge.blue
+            assertTrue("Missing dimmed parent on visit $index: $edge", channel > edge.red && channel < 1f)
+            assertEquals(Color.Red, pixels[pixels.width / 2, pixels.height / 2])
+            assertEquals(index, pops)
+
+            compose.runOnIdle { dispatcher.onBackPressed() }
+            clock.advanceTimeUntil(1_200) { page == 0 }
+            // Reopen as soon as the parent is drawn, without an extra settling frame.
+            clock.advanceTimeByFrame()
+            val root = compose.onRoot().captureToImage().toPixelMap()
+            assertEquals(rootColor(), root[root.width / 2, root.height / 2])
+            assertEquals(index + 1, pops)
         }
     }
 
