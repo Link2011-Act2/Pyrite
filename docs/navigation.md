@@ -22,7 +22,7 @@ PyriteScreenScaffoldとSettingsScreenの本文背景は、M3Eライトでは採�
 
 - PyriteScreenScaffold：共通ヘッダーと公式Scaffoldのinsets。title・navigationIcon・actions・contentを受け取ります。
 - PyriteBackButton：元の矢印と公式IconButton。onClick・翻訳済みcontentDescriptionを受け取ります。
-- PyriteScreenTransition：単一の画面遷移ホスト。targetState・direction・contentKey・stateHolder・contentを受け取ります。
+- PyriteScreenTransition：画面遷移ホスト。targetState・direction・contentKey・stateHolder・content を受け取ります。予測型戻るを有効にする場合は backTarget と onBack を追加します。
 - PyriteNavigationDirection：Forward / Backward。Forwardは右から入場、Backwardは左から入場する物理方向です。
 
 SettingsScreenとAboutScreenも共通ヘッダーを使います。タイトル・アイコン等の内容slotは維持し、角丸・文字書式・余白・速度を自由指定する新APIは設けていません。
@@ -76,7 +76,7 @@ contentKeyは保持する画面ごとに一意・安定、AndroidのBundleへ保
 
 設定→About→「導入方法」→ビルド情報の詳細を移動できます。詳細にはローカルな表示設定と縦スクロールがあります。カテゴリ一覧→各カテゴリ、階層設定の一覧→詳細も同じホストを使います。
 
-アプリ側のCatalogPageが階層の順位と表示内容を持ち、Aboutを開いた元画面と戻る先を保持します。階層設定の共有値はカタログroot、画面固有値とスクロールは各画面のrememberSaveableで保持します。BackHandlerはrootだけに配置し、カテゴリ内部のAnimatedContentと状態Holderは削除しました。部品自体の展開アニメーションは維持します。
+アプリ側のCatalogPageが階層の順位と表示内容を持ち、Aboutを開いた元画面と戻る先を保持します。階層設定の共有値はカタログroot、画面固有値とスクロールは各画面のrememberSaveableで保持します。カタログは単一ホストに `backTarget` と `onBack` を渡し、ルートの設定画面ではシステムに委ねます。[予測型戻るの導入例と制約](predictive-back.md)を参照してください。
 
 旧Glyph 53e568cのtransitionSpecとレイアウトを抽出したfixtureを同じCompose版・テーマ・サイズで描画して比較します。旧ShutUp参照fixtureもAndroidTest内に保持します。実行方法は[検証ガイド](verification-guide.md)を参照してください。
 

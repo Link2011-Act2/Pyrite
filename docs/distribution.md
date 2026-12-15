@@ -11,7 +11,12 @@
 
 JitPack時は環境変数`JITPACK`、`GROUP`、`ARTIFACT`、`VERSION`を使用します。通常の発行座標は変わりません。現在の公開対象はAAR一つです。
 
-MIT本文とNOTICEは`pyrite/src/main/resources/META-INF/pyrite/`からAAR内の`classes.jar`へ同梱します。AndroidTestの比較用ソースや専有フォントは配布しません。
+MIT の LICENSE、AOSP の LICENSE-AOSP.txt、NOTICE.md を `pyrite/src/main/resources/META-INF/pyrite/` から AAR 内の `classes.jar` へ同梱します。比較用 Activity は debug カタログだけに含めます。
+
+予測型戻る版では Compose Animation 1.12.0 が compile、Activity Compose 1.13.0 が runtime の推移依存です。
+隣接する利用アプリでは、まず Pyrite で `./gradlew :pyrite:publishReleasePublicationToPyriteLocalRepository` を実行し、
+利用側で `./gradlew :app:assembleDebug -PpyriteLocal=true` を実行します。配布元は `../pyrite/build/repository` です。
+公開後は `-PpyriteVersion=<公開した40桁のコミット>` で切り替え、`dependencyInsight --dependency pyrite --configuration debugRuntimeClasspath` で単一の座標を確認します。
 
 ## ビルダー
 

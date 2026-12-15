@@ -293,7 +293,7 @@ TalkBackによる読み上げ全体と多様な端末・フォントでの確認
 | パッケージ | API |
 | --- | --- |
 | `theme` | `PyriteStyle`, `PyriteTheme`, `PyriteFonts` |
-| `screen` | `PyriteScreenScaffold`, `PyriteBackButton`, `PyriteScreenTransition`, `PyriteNavigationDirection` |
+| `screen` | `PyriteScreenScaffold`, `PyriteBackButton`, `PyriteScreenTransition`（[予測型戻る](docs/predictive-back.md)対応）, `PyriteNavigationDirection` |
 | `settings` | `SettingsScreen`, `SettingsGroup`, `SettingsGroupScope.item`, `SettingsActionItem`, `SettingsSwitchItem`, `SettingsRadioItem`, `SettingsInfoItem`, `SettingsStatusItem`, `SettingsNavigationItem`, `SettingsRadioGroupItem`, `SettingsMasterSwitch`, `SettingsSplitSwitchItem`, `SettingsContentCard`, `SettingsSlider`, `SettingsSliderItem`, `SettingsButtonItem` |
 | `card` | `SettingsInfoCard`, `SettingsActionCard` |
 | `dialog` | `SettingsChoice<T>`, `SettingsChoiceDialog<T>` |
@@ -316,4 +316,4 @@ TalkBackによる読み上げ全体と多様な端末・フォントでの確認
 
 ## ライセンス
 
-MIT。設計参照元と帰属は`NOTICE.md`をご覧ください。NothingのNdot/NTypeフォント、アプリのロゴ、各アプリ固有SDK・サービスは同梱しません。
+MIT。予測型戻るのAOSP移植部分はApache License 2.0です。設計参照元と帰属は[NOTICE.md](NOTICE.md)をご覧ください。NothingのNdot/NTypeフォント、アプリのロゴ、各アプリ固有SDK・サービスは同梱しません。

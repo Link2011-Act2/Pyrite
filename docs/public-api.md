@@ -1,5 +1,12 @@
 # 公開API（0.1 開発版）
 
+## 予測型戻る
+
+`PyriteScreenTransition<T : Any>` に既存シグネチャを残してオーバーロードを追加しました。
+引数順は `targetState, direction, backTarget: T?, onBack: () -> Unit, modifier, contentKey, stateHolder, transitionSpec, content` です。
+`transitionSpec: (AnimatedContentTransitionScope<T>.() -> ContentTransform)? = null` で通常時の遷移だけを指定できます。
+[使用例・保存キー・イベントの優先順位](predictive-back.md)
+
 フォント指定は[PyriteFonts](fonts.md)を参照してください。既存のPyriteThemeシグネチャは維持し、任意のFontFamilyを受け取るオーバーロードを追加しています。
 
 0.1開発版で整理したAPIと現在の利用方法を以下にまとめます。パッケージ別の全一覧は[README](../README.md#公開api)、操作例は[カタログ](catalog.md)を参照してください。

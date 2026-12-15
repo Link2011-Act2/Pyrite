@@ -9,7 +9,6 @@ import androidx.core.view.ViewCompat
 import androidx.compose.ui.platform.LocalView
 import androidx.core.net.toUri
 import androidx.activity.ComponentActivity
-import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.animation.*
@@ -99,16 +98,16 @@ internal fun PyriteCatalog() {
             }
         }
     }
-    val back = {
-        page = when (page) {
-            CatalogPage.About -> aboutOrigin
-            CatalogPage.AboutDetails -> CatalogPage.About
-            CatalogPage.Components -> CatalogPage.Settings
-            CatalogPage.HierarchyDetails -> CatalogPage.Hierarchy
-            else -> CatalogPage.Components
-        }
+    fun parentOf(current: CatalogPage) = when (current) {
+        CatalogPage.Settings -> null
+        CatalogPage.About -> aboutOrigin
+        CatalogPage.AboutDetails -> CatalogPage.About
+        CatalogPage.Components -> CatalogPage.Settings
+        CatalogPage.HierarchyDetails -> CatalogPage.Hierarchy
+        else -> CatalogPage.Components
     }
-    BackHandler(page != CatalogPage.Settings, onBack = back)
+    // Two key events can arrive before the next composition.
+    val back: () -> Unit = { parentOf(page)?.let { page = it } }
 
     CompositionLocalProvider(
         LocalDensity provides Density(density.density, density.fontScale * if (largeText) 1.5f else 1f)
@@ -118,6 +117,8 @@ internal fun PyriteCatalog() {
             CatalogViewport(narrow) {
                 PyriteScreenTransition(
                     targetState = page,
+                    backTarget = parentOf(page),
+                    onBack = back,
                     direction = { initial, target ->
                         if (target.depth > initial.depth) PyriteNavigationDirection.Forward
                         else PyriteNavigationDirection.Backward

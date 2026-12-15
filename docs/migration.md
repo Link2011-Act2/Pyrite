@@ -1,5 +1,9 @@
 # 既存アプリへの導入・更新
 
+既存の画面用 BackHandler の遷移先を副作用のない値に分け、同じホストへ `backTarget` と `onBack` を渡します。
+ドロワーを閉じる操作や未保存確認は個別のハンドラーに残します。Activity Compose は 1.13.0 で検証しています。
+移行前の呼び出しもそのまま使えます。[予測型戻る](predictive-back.md)
+
 PyriteはShutUp、NITTC Scheduler、Glyph Bartyで利用されています。ここでは新しいアプリへの導入と、固定SHAを更新する際の確認事項をまとめます。
 
 ## 依存とテーマ

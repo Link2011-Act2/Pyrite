@@ -31,11 +31,12 @@ android {
 }
 
 dependencies {
+    implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.compose.material.icons.core)
     api(libs.androidx.compose.ui)
     api(libs.androidx.compose.foundation)
     api(libs.androidx.compose.material3)
-    implementation(libs.androidx.compose.animation)
+    api(libs.androidx.compose.animation)
     testImplementation(libs.junit)
 }
 
@@ -59,6 +60,11 @@ publishing {
                     connection = "scm:git:https://github.com/Link2011-Act2/Pyrite.git"
                 }
                 licenses {
+                    license {
+                        name = "Apache License, Version 2.0 (AOSP motion)"
+                        url = "https://www.apache.org/licenses/LICENSE-2.0"
+                        distribution = "repo"
+                    }
                     license {
                         name = "MIT License"
                         url = "https://opensource.org/license/mit/"

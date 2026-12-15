@@ -38,11 +38,7 @@ fun <T : Any> PyriteScreenTransition(
         Box(Modifier.fillMaxSize()) {
             AnimatedContent(
                 targetState = targetState,
-                transitionSpec = {
-                    val sign = if (direction(initialState, targetState) == PyriteNavigationDirection.Forward) 1 else -1
-                    (slideInHorizontally { sign * it / 5 } + fadeIn()) togetherWith
-                        (slideOutHorizontally { -sign * it / 5 } + fadeOut())
-                },
+                transitionSpec = { defaultScreenMotion(direction) },
                 contentKey = contentKey,
                 label = "screen_transition"
             ) { screen ->
@@ -50,4 +46,12 @@ fun <T : Any> PyriteScreenTransition(
             }
         }
     }
+}
+
+internal fun <T> AnimatedContentTransitionScope<T>.defaultScreenMotion(
+    direction: (T, T) -> PyriteNavigationDirection
+): ContentTransform {
+    val sign = if (direction(initialState, targetState) == PyriteNavigationDirection.Forward) 1 else -1
+    return (slideInHorizontally { sign * it / 5 } + fadeIn()) togetherWith
+        (slideOutHorizontally { -sign * it / 5 } + fadeOut())
 }

@@ -1,5 +1,7 @@
 # 操作を含む設定カードとGlyph方式の遷移
 
+以下は通常遷移の仕様です。[予測型戻る](predictive-back.md)の操作中と確定後は画面全体に Android 17 の Cross-Activity の計算を適用します。設定カードの展開・折りたたみは従来通りです。
+
 ## 設定カード
 
 すべて`jp.linkserver.pyrite.settings`にあります。

@@ -1,6 +1,8 @@
 package jp.linkserver.projectpyrite
 
 import android.view.KeyEvent
+import androidx.activity.BackEventCompat
+import androidx.test.filters.SdkSuppress
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
@@ -18,6 +20,22 @@ class CatalogFlowTest {
 
     private fun pressBack() {
         InstrumentationRegistry.getInstrumentation().sendKeyDownUpSync(KeyEvent.KEYCODE_BACK)
+    }
+
+    @Test @SdkSuppress(minSdkVersion = 34)
+    fun recreationDuringPreviewKeepsTheChildAndItsParentState() {
+        compose.onNodeWithText(text(R.string.notifications)).performScrollTo().performClick().assertIsOff()
+        compose.onNodeWithText(text(R.string.about)).performScrollTo().performClick()
+        compose.runOnIdle {
+            val dispatcher = compose.activity.onBackPressedDispatcher
+            dispatcher.dispatchOnBackStarted(BackEventCompat(0f, 500f, 0f, BackEventCompat.EDGE_LEFT))
+            dispatcher.dispatchOnBackProgressed(BackEventCompat(250f, 520f, .55f, BackEventCompat.EDGE_LEFT))
+        }
+        compose.waitForIdle()
+        compose.activityRule.scenario.recreate()
+        compose.onNodeWithText("0.1.0-SNAPSHOT").assertIsDisplayed()
+        pressBack()
+        compose.onNodeWithText(text(R.string.notifications)).performScrollTo().assertIsOff()
     }
 
     @Test fun interactiveCardsRestoreSliderAndCommitCount() {

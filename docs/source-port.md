@@ -1,5 +1,8 @@
 # 既存UIの移植仕様
 
+予測型戻るでは AOSP android-17.0.0_r2 の Shell 実装を移植しました。
+[参照ファイル、計算式と公開 API との差](predictive-back.md)および[帰属](../NOTICE.md)を参照してください。
+
 対象はM3EとNothing風の2種類です。テーマの形状・余白・文字階層はPyriteで管理します。書体は[PyriteFonts](fonts.md)で役割ごとに指定できます。
 
 M3Eライトには作者が選択したB配色を適用しています。背景はsurfaceContainerLow、共通カードはsurfaceContainerLowestです。元アプリとの差分として明示し、形状・文字・動作、Nothingおよびダーク配色は維持します。SourceParityTestはこの採用済みライト配色だけを参照描画へ適用して、元の寸法・配置を比較します。判断理由は[設計方針](design.md)を参照してください。
