@@ -25,7 +25,9 @@ class MainActivity : ComponentActivity() {
                 PyriteScreenTransition(screen, { initial, target ->
                     if (target > initial) PyriteNavigationDirection.Forward
                     else PyriteNavigationDirection.Backward
-                }, backTarget = if (screen == 1) 0 else null, onBack = { screen = 0 }) { shown ->
+                }, backTarget = if (screen == 1) 0 else null, onBack = { screen = 0 },
+                    isRoot = screen == 0, recordingEnabled = screen == 0
+                ) { shown ->
                     if (shown == 0) AboutScreen(
                         info = AboutInfo("Published Pyrite", "0.1.0-SNAPSHOT"),
                         overview = AboutOverviewContent(

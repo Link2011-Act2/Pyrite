@@ -1,6 +1,7 @@
 package jp.linkserver.pyrite.screen
 
 import org.junit.Assert.*
+import kotlin.math.*
 import org.junit.Test
 
 class BackMotionTest {
@@ -62,6 +63,22 @@ class BackMotionTest {
         near(1f, flingScale(-300f, 0f))
         near(.9106f, flingScale(-300f, 100f))
         near(1f, flingScale(-1000f, 450f))
+    }
+
+    @Test fun precomputedSpringMatchesOriginalBits() {
+        for (speed in listOf(-1000f, -300f, -120f, 0f)) {
+            for (ms in 0..450) {
+                val t = ms / 1000.0
+                val decay = .75 * sqrt(200.0)
+                val omega = sqrt(200.0 - decay * decay)
+                val amplitude = speed * exp(-decay * t)
+                val x = amplitude * sin(omega * t) / omega
+                val v = amplitude * cos(omega * t) - decay * x
+                val expected = if (abs(x) < .75 && abs(v) < .75 * 1000 / 16) 1f
+                    else min(1f, 1f + (x / 100f).toFloat())
+                assertEquals(expected.toBits(), flingScale(speed, ms.toFloat()).toBits())
+            }
+        }
     }
 
     @Test fun invalidInputsDoNotPoisonFrames() {

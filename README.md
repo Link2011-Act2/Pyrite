@@ -282,6 +282,7 @@ M3Eは公式MaterialExpressiveTheme、MotionScheme、Switchを使用し、Schedu
 - 色・形状・文字はPyrite標準値を使います。テーマ入力はstyle、darkTheme、dynamicColorです。
 - Nothing風はシステム書体を使い、専有フォントは同梱していません。OSの文字拡大に対応します。
 - 設定値・テーマ選択はホストで保持します。テーマの変更でライブラリが設定を初期化することはありません。
+- [予測型戻る](docs/predictive-back.md)はAndroid 14以降で親画面の等倍画像を使います。`isRoot` で履歴の終端を示し、親にならない画面は `recordingEnabled = false` で録画を省略できます。メモリ予算は全ホスト共通です。
 - 固定の行高に依存せず、文言を折り返します。Aboutは狭幅・大きい文字で縦並びに切り替わります。
 - 見出し、Switch/Radioの操作属性、無効状態を設定します。
 - サンプルは画面フェード・展開アニメーションと公式部品の状態遷移を実演します。

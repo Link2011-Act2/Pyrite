@@ -12,6 +12,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.animation.*
+import androidx.compose.foundation.background
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.layout.*
@@ -118,6 +119,9 @@ internal fun PyriteCatalog() {
                 PyriteScreenTransition(
                     targetState = page,
                     backTarget = parentOf(page),
+                    isRoot = page == CatalogPage.Settings,
+                    recordingEnabled = page == CatalogPage.Settings || page == CatalogPage.Components ||
+                        page == CatalogPage.About || page == CatalogPage.Hierarchy || page == CatalogPage.Screens,
                     onBack = back,
                     direction = { initial, target ->
                         if (target.depth > initial.depth) PyriteNavigationDirection.Forward
@@ -391,11 +395,10 @@ private fun colorModeLabel(mode: ColorMode): String = stringResource(when (mode)
 /** Preview width is app-only; public screen geometry remains library-owned. */
 @Composable
 private fun CatalogViewport(narrow: Boolean, content: @Composable () -> Unit) {
-    Surface(Modifier.fillMaxSize()) {
-        Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
-            Box(Modifier.widthIn(max = if (narrow) 360.dp else Dp.Infinity).fillMaxSize()) {
-                content()
-            }
+    val margins = if (narrow) Modifier.background(MaterialTheme.colorScheme.surface) else Modifier
+    Box(Modifier.fillMaxSize().then(margins), contentAlignment = Alignment.TopCenter) {
+        Box(Modifier.widthIn(max = if (narrow) 360.dp else Dp.Infinity).fillMaxSize()) {
+            content()
         }
     }
 }

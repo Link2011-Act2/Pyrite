@@ -34,11 +34,24 @@ fun <T : Any> PyriteScreenTransition(
     stateHolder: SaveableStateHolder = rememberSaveableStateHolder(),
     content: @Composable (T) -> Unit
 ) {
+    OrdinaryScreenTransition(targetState, direction, modifier, contentKey, stateHolder, null, content)
+}
+
+@Composable
+internal fun <T : Any> OrdinaryScreenTransition(
+    targetState: T,
+    direction: (T, T) -> PyriteNavigationDirection,
+    modifier: Modifier,
+    contentKey: (T) -> Any,
+    stateHolder: SaveableStateHolder,
+    transitionSpec: (AnimatedContentTransitionScope<T>.() -> ContentTransform)?,
+    content: @Composable (T) -> Unit
+) {
     Surface(modifier.fillMaxSize(), color = MaterialTheme.colorScheme.surface) {
         Box(Modifier.fillMaxSize()) {
             AnimatedContent(
                 targetState = targetState,
-                transitionSpec = { defaultScreenMotion(direction) },
+                transitionSpec = { transitionSpec?.invoke(this) ?: defaultScreenMotion(direction) },
                 contentKey = contentKey,
                 label = "screen_transition"
             ) { screen ->
@@ -48,7 +61,8 @@ fun <T : Any> PyriteScreenTransition(
     }
 }
 
-internal fun <T> AnimatedContentTransitionScope<T>.defaultScreenMotion(
+/** Pyrite ordinary slide and fade, for hosts overriding only some routes. */
+fun <T> AnimatedContentTransitionScope<T>.defaultScreenMotion(
     direction: (T, T) -> PyriteNavigationDirection
 ): ContentTransform {
     val sign = if (direction(initialState, targetState) == PyriteNavigationDirection.Forward) 1 else -1

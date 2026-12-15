@@ -107,6 +107,27 @@ WindowOnBackInvokedDispatcher はアプリ側で進捗を生成する場合に�
 入力配信と描画の負荷を分離できていないため、反動の量や実時間の一致は未確認です。
 この結果は指定ソースのビルド CP4A.261205.010 やアニメーション全フレームでの一致を示すものではありません。
 
+## 画像保持とフレーム時間の比較
+
+1. 比較する両方の APK でビルド種別、端末、画面サイズ、密度、テーマ、ナビゲーション方式、アニメーション倍率をそろえます。
+   ローカル AAR は `:pyrite:publishReleasePublicationToPyriteLocalRepository` で作り、利用アプリの
+   `debugRuntimeClasspath` に解決された AAR が最新のものと同じ SHA-256 であることを確認します。
+2. ウォームアップ後に `adb shell dumpsys gfxinfo <package> reset` を実行し、4階層の前進、進捗の反転・取消・確定、
+   ルート復帰、短い間隔での連続遷移を複数回繰り返します。最後に4階層目から停止、復帰、再生成を確認します。
+   端末のジェスチャーと Dispatcher によるイベント注入は別々に記録してください。
+3. ルート、深い階層、停止後、復帰後に `adb shell dumpsys meminfo <package>` で Graphics と TOTAL PSS を確認します。
+   テストビルドで PreviewCache の count と bytes を記録すると参照の変化を追えます。
+   予約中の容量は bytes に含みます。Graphics に0と出る仮想端末では GPU メモリの差を判定できません。
+4. `adb shell dumpsys gfxinfo <package> framestats` のフレーム数、ジャンク数、p50・p90・p95・p99 を比較します。
+   Perfetto の gfx と view を有効にし、テスト時だけ Trace で `toImageBitmap()`、録画、暗幕描画を囲みます。
+   画像化区間、同じ UI スレッドでそれを含む Choreographer#doFrame、RenderThread の DrawFrame を分けて集計します。
+   Compose の再実行は対象範囲に置いた SideEffect で数え、初回実行を含むか明記します。GPU の完了時刻とは区別してください。
+5. `PreviewCacheTest` で共有予算と予約失効、`PreviewLifecycleTest` で停止・復帰、テーマ変更、メモリ通知、
+   即時遷移の画素を確認します。ルート復帰では保持0枚、停止では各ホスト最大1枚、UI 非表示ではプロセス内最大1枚、
+   バックグラウンドのメモリ通知後は使用中の画像を除いて0枚が目安です。
+
+ログ、トレース、比較画像は Git 管理外の `build/verification/` に保存します。
+
 ## 手動確認
 
 [カタログの確認手順](catalog.md#状態と検証手順)に沿って、明暗・M3E/Nothing・Dynamic Color、狭幅・長文・文字拡大、戻る操作と再生成を確認します。実端末のTalkBack、OSの文字・表示サイズ、プロセス終了からの復帰は自動UIテストと別に確認してください。利用アプリの権限・保存・サービス・更新処理は各アプリ側で回帰確認します。

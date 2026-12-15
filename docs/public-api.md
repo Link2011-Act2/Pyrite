@@ -5,6 +5,12 @@
 `PyriteScreenTransition<T : Any>` に既存シグネチャを残してオーバーロードを追加しました。
 引数順は `targetState, direction, backTarget: T?, onBack: () -> Unit, modifier, contentKey, stateHolder, transitionSpec, content` です。
 `transitionSpec: (AnimatedContentTransitionScope<T>.() -> ContentTransform)? = null` で通常時の遷移だけを指定できます。
+一部の経路だけを上書きする場合、ほかの経路には `jp.linkserver.pyrite.screen.defaultScreenMotion(direction)` を
+`AnimatedContentTransitionScope<T>` の拡張関数として使えます。
+
+画像の保持を制御するオーバーロードは、上記の `onBack` の直後に `isRoot: Boolean` と
+`recordingEnabled: Boolean = true` を受け取ります。ルートでのみ `isRoot = true` にします。
+親にならない画面では録画を省略できます。どちらも Back の有効条件や保存キーを変更しません。
 [使用例・保存キー・イベントの優先順位](predictive-back.md)
 
 フォント指定は[PyriteFonts](fonts.md)を参照してください。既存のPyriteThemeシグネチャは維持し、任意のFontFamilyを受け取るオーバーロードを追加しています。
